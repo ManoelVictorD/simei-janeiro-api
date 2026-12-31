@@ -18,7 +18,7 @@ jobs:
       - name: Health-check do Pages e do security.txt
         run: |
           corpo=$(curl -fsS --max-time 30 https://manoelvictord.github.io/simei-janeiro-api/)
-          echo "$corpo" | grep -q "qual alíquota de CBS e IBS entra na nota" || { echo "título da demo não encontrado"; exit 1; }
+          echo "$corpo" | grep -q "em que faixa o MEI cai em janeiro" || { echo "título da demo não encontrado"; exit 1; }
           codigo_http=$(curl -s -o /dev/null -w "%{http_code}" --max-time 30 https://manoelvictord.github.io/simei-janeiro-api/.well-known/security.txt)
           test "$codigo_http" = "200" || { echo "security.txt respondeu $codigo_http"; exit 1; }
           echo "demo e security.txt no ar"
