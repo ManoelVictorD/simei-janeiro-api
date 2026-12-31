@@ -31,7 +31,7 @@
 <main id="consulta" class="mesa">
   <section class="ficha" aria-labelledby="titulo-ficha">
     <h2 id="titulo-ficha">Sua situação</h2>
-    <form id="form-consulta">
+    <form id="form-consulta" novalidate>
       <label>Faturamento de 2026, em reais
         <input id="faturamento" type="number" min="0" step="0.01" value="98000" required>
       </label>
@@ -50,7 +50,7 @@
   </section>
   <section class="ficha" aria-labelledby="api-titulo">
     <h2 id="api-titulo">Para quem integra</h2>
-    <pre><code>GET /v1/faixa?faturamento_2026=98000&amp;situacao=mei_ativo
+    <pre tabindex="0"><code>GET /v1/faixa?faturamento_2026=98000&amp;situacao=mei_ativo
 POST /v1/webhooks  {"url": "https://...", "eventos": ["regra.atualizada"]}</code></pre>
     <p>OpenAPI em /docs, regra e fontes em /v1/regra e /v1/fontes, mudanças para polling em /v1/mudancas e webhook assinado quando a regra mudar.</p>
     <p class="aviso">Classificação pelo faturamento informado. Não decide enquadramento nem substitui contador ou o Portal do Empreendedor. Fonte: gov.br, dezembro de 2026, conferido em 31/12/2026, válido para revisão até 01/03/2027.</p>
