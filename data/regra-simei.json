@@ -1,0 +1,19 @@
+{
+  "regra": {
+    "teto_novo": "110000",
+    "limite_transicao_1": "97200",
+    "prazo_das_dezembro": "2027-01-20",
+    "prazo_opcao": "2027-01-29"
+  },
+  "metodologia_resumo": "Faixa pelo faturamento de 2026 informado: ate R$ 97,2 mil dentro, ate R$ 110 mil transicao, acima do teto novo fora. Prazos de janeiro de 2027 com dias restantes.",
+  "fontes": [
+    {
+      "id": "gov-simei",
+      "nome": "gov.br, Simei e DAS",
+      "assunto": "Teto, transicao e prazos de janeiro",
+      "fonte": "gov.br",
+      "data_fonte": "2026-12-20",
+      "data_conferencia": "2026-12-31"
+    }
+  ]
+}

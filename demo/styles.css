@@ -1,0 +1,30 @@
+/* Simei Janeiro: calendario de parede verde-azulado e papel pautado. */
+:root { --fundo: #eef4ef; --papel: #fffdf4; --tinta: #14342b; --suave: #3d5c52;
+  --verde: #0f766e; --verde-escuro: #0b3d39; --amarelo: #b45309; --vermelho: #b91c1c; --borda: #c9d8cc; }
+* { box-sizing: border-box; }
+body { margin: 0; background: var(--fundo); color: var(--tinta);
+  font-family: Georgia, "Times New Roman", serif; line-height: 1.55; }
+.pular { position: absolute; left: -9999px; } .pular:focus { left: 1rem; top: 1rem; background: var(--papel); padding: .5rem 1rem; z-index: 9; }
+.cabecalho { background: var(--verde-escuro); color: #e6f4f1; padding: 3rem 1.25rem 2rem; }
+.cabecalho > * { max-width: 64rem; margin-inline: auto; }
+.protocolo { text-transform: uppercase; letter-spacing: .14em; font-size: .8rem; }
+h1 { font-size: clamp(2.4rem, 7vw, 4.2rem); line-height: 1.05; margin: .3rem auto; }
+.lede { font-size: 1.15rem; max-width: 44rem; }
+.linha-tempo { display: flex; flex-wrap: wrap; gap: 1rem; list-style: none; padding: 0; }
+.linha-tempo li { background: #124e48; border: 1px solid #2a7a70; border-radius: .8rem; padding: .8rem 1rem; }
+.linha-tempo strong { display: block; font-size: 1.3rem; }
+.mesa { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(22rem, 100%), 1fr));
+  gap: 1.25rem; max-width: 64rem; margin: 0 auto; padding: 1.5rem 1.25rem 3rem; }
+.ficha { background: var(--papel); border: 1px solid var(--borda); border-radius: 1rem; padding: 1.4rem;
+  box-shadow: 0 .5rem 1.5rem rgb(11 61 57 / .12); }
+label { display: block; font-weight: 700; margin: .9rem 0; }
+input, select { display: block; width: 100%; margin-top: .3rem; padding: .7rem .8rem; min-height: 3rem;
+  border: 1px solid var(--borda); border-radius: .6rem; font: inherit; background: #fff; color: var(--tinta); }
+button { min-height: 3rem; padding: .7rem 1.3rem; border-radius: 999px; border: 2px solid var(--verde);
+  background: var(--verde); color: #fff; font: inherit; font-weight: 700; cursor: pointer; }
+button:focus-visible, input:focus-visible, select:focus-visible { outline: 3px solid var(--amarelo); outline-offset: 2px; }
+pre { overflow-x: auto; background: var(--verde-escuro); color: #e6f4f1; padding: 1rem; border-radius: .8rem; }
+.faixa-dentro { color: var(--verde); } .faixa-transicao { color: var(--amarelo); } .faixa-acima { color: var(--vermelho); }
+.vazio, .aviso { color: var(--suave); }
+.rodape { text-align: center; color: var(--suave); padding: 2rem 1rem; }
+@media (forced-colors: active) { .ficha { border: 1px solid CanvasText; } }

@@ -1,0 +1,62 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Simei Janeiro API: em que faixa o MEI cai em janeiro?</title>
+<meta name="description" content="Faturamento de 2026 entra; faixa do Simei, teto novo de R$ 110 mil, prazos de janeiro de 2027 e próximo passo saem, com fonte e vigência.">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Simei Janeiro API: faixa, prazo e próximo passo">
+<meta property="og:description" content="DAS até 20/01 e opção ao Simei até 29/01, com a faixa pelo faturamento de 2026.">
+<meta property="og:url" content="https://manoelvictord.github.io/simei-janeiro-api/">
+<meta property="og:image" content="https://manoelvictord.github.io/simei-janeiro-api/screenshots/desktop.png">
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"WebApplication","name":"Simei Janeiro API","url":"https://manoelvictord.github.io/simei-janeiro-api/","applicationCategory":"BusinessApplication","operatingSystem":"Web","inLanguage":"pt-BR","description":"Faixa do Simei e prazos de janeiro pelo faturamento de 2026.","offers":{"@type":"Offer","price":"0","priceCurrency":"BRL"}}
+</script>
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<a class="pular" href="#consulta">Pular para a consulta</a>
+<header class="cabecalho">
+  <p class="protocolo">Calendário do MEI · janeiro de 2027 · fonte gov.br, dezembro de 2026</p>
+  <h1>Janeiro decide<br>o ano do MEI.</h1>
+  <p class="lede">DAS de dezembro até <strong>20/01/2027</strong>, opção ou retorno ao Simei até <strong>29/01/2027</strong>, teto novo de <strong>R$ 110 mil</strong> e transição para quem faturou até R$ 97,2 mil ou até R$ 110 mil em 2026. Informe o faturamento e veja a faixa.</p>
+  <ol class="linha-tempo" aria-label="Prazos de janeiro">
+    <li><strong>20/01/2027</strong><span>DAS de dezembro de 2026</span></li>
+    <li class="agora"><strong>29/01/2027</strong><span>opção ou retorno ao Simei</span></li>
+    <li><strong>R$ 110 mil</strong><span>teto novo</span></li>
+  </ol>
+</header>
+<main id="consulta" class="mesa">
+  <section class="ficha" aria-labelledby="titulo-ficha">
+    <h2 id="titulo-ficha">Sua situação</h2>
+    <form id="form-consulta">
+      <label>Faturamento de 2026, em reais
+        <input id="faturamento" type="number" min="0" step="0.01" value="98000" required>
+      </label>
+      <label>Situação
+        <select id="situacao">
+          <option value="mei_ativo" selected>MEI ativo no Simei</option>
+          <option value="fora_do_simei">Fora do Simei, querendo voltar</option>
+          <option value="empresa_nova">Empresa nova</option>
+          <option value="desenquadrado">Desenquadrado</option>
+        </select>
+      </label>
+      <button type="submit" class="primario">Ver minha faixa</button>
+      <p id="estado" role="status" aria-live="polite"></p>
+    </form>
+    <div id="resultado" aria-live="polite"><p class="vazio">A faixa, os prazos e o próximo passo aparecem aqui. A mesma regra roda na API em GET /v1/faixa.</p></div>
+  </section>
+  <section class="ficha" aria-labelledby="api-titulo">
+    <h2 id="api-titulo">Para quem integra</h2>
+    <pre><code>GET /v1/faixa?faturamento_2026=98000&amp;situacao=mei_ativo
+POST /v1/webhooks  {"url": "https://...", "eventos": ["regra.atualizada"]}</code></pre>
+    <p>OpenAPI em /docs, regra e fontes em /v1/regra e /v1/fontes, mudanças para polling em /v1/mudancas e webhook assinado quando a regra mudar.</p>
+    <p class="aviso">Classificação pelo faturamento informado. Não decide enquadramento nem substitui contador ou o Portal do Empreendedor. Fonte: gov.br, dezembro de 2026, conferido em 31/12/2026, válido para revisão até 01/03/2027.</p>
+  </section>
+</main>
+<footer class="rodape"><p>Simei Janeiro API · gratuito · sem dado pessoal persistido</p></footer>
+<script src="app.js"></script>
+</body>
+</html>
