@@ -7,6 +7,7 @@ from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "src"))
 from simei_janeiro_api.core.aliquota import ErroDeEntrada, consultar, entrada_de_dict  # noqa: E402
+
 from simei_janeiro_api.core.webhook import validar_url_webhook  # noqa: E402
 
 

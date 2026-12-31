@@ -60,9 +60,7 @@ def test_valor_base_adversario_recusado(valor: object) -> None:
 def test_corpo_malformado_e_tipos_trocados() -> None:
     api = cliente()
     casos = [
-        api.post(
-            "/v1/faixa", content=b"{quebrado", headers={"content-type": "application/json"}
-        ),
+        api.post("/v1/faixa", content=b"{quebrado", headers={"content-type": "application/json"}),
         api.post("/v1/faixa", content=b"oi", headers={"content-type": "text/plain"}),
         api.post("/v1/faixa", json=[1, 2, 3]),
         api.post("/v1/faixa", content=b"null", headers={"content-type": "application/json"}),

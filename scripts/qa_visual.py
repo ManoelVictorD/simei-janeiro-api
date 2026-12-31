@@ -67,7 +67,7 @@ def main() -> int:
                   larguraDocumento: document.documentElement.scrollWidth,
                   larguraJanela: document.documentElement.clientWidth,
                   titulo: document.querySelector('h1').textContent,
-                  
+
                 })"""
             )
             relatório["larguras"][str(largura)] = medidas  # type: ignore[index]

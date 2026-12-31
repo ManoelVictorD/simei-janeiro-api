@@ -32,6 +32,8 @@ class Config:
             host=os.environ.get("SIMEI_JANEIRO_HOST", "127.0.0.1"),
             porta=inteiro("SIMEI_JANEIRO_PORTA", 8000, 1, 65535),
             limite_requisicoes_minuto=inteiro("SIMEI_JANEIRO_RATE_LIMIT", 120, 1, 100_000),
-            tamanho_maximo_corpo_bytes=inteiro("SIMEI_JANEIRO_MAX_CORPO", 262_144, 1024, 10_485_760),
+            tamanho_maximo_corpo_bytes=inteiro(
+                "SIMEI_JANEIRO_MAX_CORPO", 262_144, 1024, 10_485_760
+            ),
             ambiente=os.environ.get("SIMEI_JANEIRO_AMBIENTE", "local"),
         )

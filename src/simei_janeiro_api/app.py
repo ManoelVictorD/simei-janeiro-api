@@ -23,9 +23,16 @@ from fastapi.responses import JSONResponse
 from pydantic import BaseModel, ConfigDict, Field, field_validator
 
 from .config import Config
-from .core.simei import SITUACOES, VERSAO_DADOS, ErroDeEntrada, consultar, entrada_de_dict, mudancas_desde
 from .core.cache import CacheTTL
 from .core.dados import carregar_frescor, carregar_regra
+from .core.simei import (
+    SITUACOES,
+    VERSAO_DADOS,
+    ErroDeEntrada,
+    consultar,
+    entrada_de_dict,
+    mudancas_desde,
+)
 from .core.webhook import EVENTOS, RegistroWebhooks, entregar, montar_evento
 
 logger = logging.getLogger("simei_janeiro_api.auditoria")
@@ -40,8 +47,12 @@ DESCRICAO = (
 
 class ConsultaEntrada(BaseModel):
     model_config = ConfigDict(extra="forbid")
-    faturamento_2026: float | str = Field(examples=[98000], description="Faturamento de 2026 em reais")
-    situacao: str = Field(default="mei_ativo", examples=["mei_ativo"], description=f"Um de: {', '.join(SITUACOES)}")
+    faturamento_2026: float | str = Field(
+        examples=[98000], description="Faturamento de 2026 em reais"
+    )
+    situacao: str = Field(
+        default="mei_ativo", examples=["mei_ativo"], description=f"Um de: {', '.join(SITUACOES)}"
+    )
 
     @field_validator("faturamento_2026", mode="before")
     @classmethod
@@ -173,13 +184,25 @@ def criar_app(config: Config | None = None) -> FastAPI:
         return {
             "resumo": regra_dados["metodologia_resumo"],
             "modelo_declarado": [
-                "Faixa pelo faturamento de 2026 informado: ate R$ 97,2 mil dentro, ate R$ 110 mil transicao, acima fora do teto novo.",
-                "DAS de dezembro ate 20/01/2027 e opcao ou retorno ao Simei ate 29/01/2027, com dias restantes.",
+                (
+                    "Faixa pelo faturamento de 2026 informado: ate R$ 97,2 mil dentro, "
+                    "ate R$ 110 mil transicao, acima fora do teto novo."
+                ),
+                (
+                    "DAS de dezembro ate 20/01/2027 e opcao ou retorno ao Simei "
+                    "ate 29/01/2027, com dias restantes."
+                ),
                 "A situacao informada nao muda a faixa; muda a leitura do proximo passo.",
             ],
             "limites": [
-                "Nao decide enquadramento, nao emite DAS e nao substitui contador ou Portal do Empreendedor.",
-                "Webhook local em memoria: reiniciar apaga assinaturas; use o polling de /v1/mudancas.",
+                (
+                    "Nao decide enquadramento, nao emite DAS e nao substitui "
+                    "contador ou Portal do Empreendedor."
+                ),
+                (
+                    "Webhook local em memoria: reiniciar apaga assinaturas; "
+                    "use o polling de /v1/mudancas."
+                ),
             ],
             "frescor": frescor,
         }

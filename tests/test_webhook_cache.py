@@ -2,8 +2,8 @@ import urllib.error
 
 import pytest
 
-from simei_janeiro_api.core.simei import ErroDeEntrada
 from simei_janeiro_api.core.cache import CacheTTL
+from simei_janeiro_api.core.simei import ErroDeEntrada
 from simei_janeiro_api.core.webhook import (
     RegistroWebhooks,
     assinar,

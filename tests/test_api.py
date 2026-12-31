@@ -1,9 +1,12 @@
 from fastapi.testclient import TestClient
+
 from simei_janeiro_api.app import criar_app
 from simei_janeiro_api.config import Config
 
+
 def cliente(**kwargs):
     return TestClient(criar_app(Config(limite_requisicoes_minuto=1000, **kwargs)))
+
 
 def test_health_e_faixa_post_e_get():
     api = cliente()
@@ -16,6 +19,7 @@ def test_health_e_faixa_post_e_get():
     via_get = api.get("/v1/faixa", params={"faturamento_2026": "50000"})
     assert via_get.json()["faixa"] == "dentro"
 
+
 def test_regra_fontes_metodologia_mudancas_e_etag():
     api = cliente()
     regra = api.get("/v1/regra")
@@ -26,6 +30,7 @@ def test_regra_fontes_metodologia_mudancas_e_etag():
     assert any(f["id"] == "gov-simei" for f in fontes)
     assert api.get("/v1/metodologia").json()["modelo_declarado"]
     assert api.get("/v1/mudancas").json()["mudancas"]
+
 
 def test_entrada_invalida_e_404():
     api = cliente()
