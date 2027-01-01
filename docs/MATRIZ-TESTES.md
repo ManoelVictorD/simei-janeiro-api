@@ -26,11 +26,11 @@ de janeiro de 2027: DAS de dezembro até 20/01 e opção ou retorno até
 Camadas sem superfície: banco e migração, sem persistência;
 autenticação e sessão, consulta pública e local; firmware e HIL, sem
 dispositivo; aplicativo móvel nativo, demo responsiva é a interface de
-celular. GAP aberto conhecido: nenhum nesta matriz.
+celular. Lacuna aberta conhecida: nenhuma nesta matriz.
 
 ## Confirmacao e regressao apos correcao (ESP-14, 2026-12-23)
 
 Toda correcao de defeito reexecuta o caso que falhou nas mesmas
 condicoes e roda a regressao do entorno afetado; o caso fica guardado
-na suite. Conferencia desta passada: nenhum GAP aberto real; cada
+na suite. Conferencia desta passada: nenhuma lacuna aberta real; cada
 camada tem teste com comando ou N/A por superficie inexistente.
